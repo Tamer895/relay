@@ -1,0 +1,25 @@
+{
+  "name": "instagram-gemini-bot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Instagram Bright Path English bot on Cloudflare Workers (Meta Messaging API + Gemini)",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "deploy:full": "bash scripts/deploy-with-secrets.sh",
+    "tail": "wrangler tail",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "hono": "^4.7.4"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261119.1",
+    "typescript": "^5.8.2",
+    "wrangler": "^4.2.0"
+  }
+}

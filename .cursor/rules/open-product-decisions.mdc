@@ -1,0 +1,20 @@
+---
+description: Remind the user about unresolved product decisions for this prototype
+alwaysApply: true
+---
+
+# Open product decisions
+
+At the start of work on this prototype, briefly remind the user that these product decisions are still open. Do not re-audit the whole repository just to restate them. Do not treat `/docs` as the task unless the user asks.
+
+Remind only these items:
+
+- WhatsApp: keep Baileys or move to the official WhatsApp API
+- Whether managers should see dialogs before a lead exists
+- What handoff means: reply text, lead card, status, assignment, notification, or bot pause
+- Whether `whatsapp-baileys-empty` stays in this repository
+- Whether `GEMINI_MODEL` should actually select the model
+- Whether greeting, channel overrides, logo, and avatar belong in the current product
+- Whether CRM export is next, and which connector comes first
+
+Keep the reminder short. Continue the user's requested work after it.

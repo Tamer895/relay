@@ -1,0 +1,21 @@
+name = "telegram-gemini-bot"
+main = "src/worker.ts"
+compatibility_date = "2024-11-01"
+workers_dev = true
+
+[vars]
+BUSINESS_NAME = "Bright Path English"
+GEMINI_MODEL = "gemini-3.5-flash-lite"
+BOT_ENABLED = "true"
+FIREBASE_PROJECT_ID = "panel-6e766"
+FIREBASE_ORG_ID = "org-northline"
+
+[[kv_namespaces]]
+binding = "SESSIONS"
+id = "6e7b5df2ce4848dca26492a96277df9c"
+preview_id = "a2a375e699f8489283345e81d78f95f4"
+
+# Secrets:
+# npx wrangler secret put BOT_TOKEN
+# npx wrangler secret put GEMINI_API_KEY
+# npx wrangler secret put TELEGRAM_WEBHOOK_SECRET

@@ -1,0 +1,36 @@
+import type {WorkspaceRepository} from '@/repositories/types'
+
+export function trackRepository(repository: WorkspaceRepository, track: <T>(promise: Promise<T>) => Promise<T>): WorkspaceRepository {
+  return {
+    load: () => track(repository.load()),
+    getLead: (id) => track(repository.getLead(id)),
+    getConversation: (id) => track(repository.getConversation(id)),
+    getConversationMessages: (id) => track(repository.getConversationMessages(id)),
+    watchWorkspace: (onChange) => repository.watchWorkspace(onChange),
+    watchLead: (id, onChange) => repository.watchLead(id, onChange),
+    watchConversation: (id, onChange) => repository.watchConversation(id, onChange),
+    sendLeadMessage: (lead, text, actor) => track(repository.sendLeadMessage(lead, text, actor)),
+    retryLeadMessage: (lead, messageId, actor) => track(repository.retryLeadMessage(lead, messageId, actor)),
+    updateLead: (id, patch, actor) => track(repository.updateLead(id, patch, actor)),
+    deleteLead: (id) => track(repository.deleteLead(id)),
+    deleteLeads: (ids) => track(repository.deleteLeads(ids)),
+    addNote: (leadId, body, actor) => track(repository.addNote(leadId, body, actor)),
+    saveAssistant: (channel, patch) => track(repository.saveAssistant(channel, patch)),
+    saveAssistantDefaults: (config) => track(repository.saveAssistantDefaults(config)),
+    saveAssistantPreset: (preset) => track(repository.saveAssistantPreset(preset)),
+    deleteAssistantPreset: (id) => track(repository.deleteAssistantPreset(id)),
+    saveKnowledge: (entry) => track(repository.saveKnowledge(entry)),
+    deleteKnowledge: (id) => track(repository.deleteKnowledge(id)),
+    deleteKnowledgeMany: (ids) => track(repository.deleteKnowledgeMany(ids)),
+    saveQualificationField: (field) => track(repository.saveQualificationField(field)),
+    deleteQualificationField: (id) => track(repository.deleteQualificationField(id)),
+    saveOrganization: (organization) => track(repository.saveOrganization(organization)),
+    saveNotificationPrefs: (prefs) => track(repository.saveNotificationPrefs(prefs)),
+    markNotificationRead: (id) => track(repository.markNotificationRead(id)),
+    dismissNotification: (id) => track(repository.dismissNotification(id)),
+    clearNotifications: () => track(repository.clearNotifications()),
+    updateProfile: (patch) => track(repository.updateProfile(patch)),
+    createManager: (input) => track(repository.createManager(input)),
+    saveMemberTabs: (memberId, allowedTabs) => track(repository.saveMemberTabs(memberId, allowedTabs)),
+  }
+}

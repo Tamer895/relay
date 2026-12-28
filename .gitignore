@@ -1,0 +1,21 @@
+# Secrets and local credentials
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+service-account.json
+panel/demo-accounts.txt
+
+# WhatsApp sessions and local runtime data
+auth_info/
+/whatsapp*/data/
+
+# Dependencies and build
+node_modules/
+dist/
+.wrangler/
+.netlify/
+*.log
+.DS_Store

@@ -1,0 +1,181 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function userDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function memberDoc(orgId) {
+      return get(/databases/$(database)/documents/organizations/$(orgId)/members/$(request.auth.uid)).data;
+    }
+
+    function isMember(orgId) {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && userDoc().organizationId == orgId
+        && exists(/databases/$(database)/documents/organizations/$(orgId)/members/$(request.auth.uid))
+        && memberDoc(orgId).get('status', 'active') == 'active';
+    }
+
+    function isOwner(orgId) {
+      return isMember(orgId) && userDoc().role == 'owner';
+    }
+
+    function allowedTabs(orgId) {
+      return memberDoc(orgId).get('allowedTabs', ['leads', 'assistants', 'knowledge', 'settings']);
+    }
+
+    function canTab(orgId, tab) {
+      return isOwner(orgId) || (isMember(orgId) && tab in allowedTabs(orgId));
+    }
+
+    match /users/{userId} {
+      allow read: if signedIn() && request.auth.uid == userId;
+      allow create, delete: if false;
+      allow update: if signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.organizationId == resource.data.organizationId
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.email == resource.data.email
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'photoUrl', 'locale', 'theme']);
+    }
+
+    match /organizations/{orgId} {
+      allow read: if isMember(orgId);
+      allow create, delete: if false;
+      allow update: if isOwner(orgId);
+
+      match /members/{memberId} {
+        allow read: if signedIn() && (request.auth.uid == memberId || isMember(orgId));
+        allow create, delete: if false;
+        allow update: if isOwner(orgId)
+          && memberId != request.auth.uid
+          && resource.data.role == 'manager'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['allowedTabs'])
+          && request.resource.data.role == resource.data.role
+          && request.resource.data.email == resource.data.email
+          && request.resource.data.status == resource.data.status
+          && request.resource.data.displayName == resource.data.displayName
+          && request.resource.data.allowedTabs is list
+          && request.resource.data.allowedTabs.size() > 0
+          && request.resource.data.allowedTabs.hasOnly(['leads', 'assistants', 'knowledge', 'settings']);
+      }
+
+      match /leads/{leadId} {
+        allow read: if canTab(orgId, 'leads');
+        allow create: if false;
+        allow delete: if canTab(orgId, 'leads');
+        allow update: if canTab(orgId, 'leads')
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'assigneeId', 'nextContactAt', 'updatedAt', 'needsManager', 'botPaused']);
+
+        match /notes/{noteId} {
+          allow read: if canTab(orgId, 'leads');
+          allow create: if canTab(orgId, 'leads')
+            && request.resource.data.authorId == request.auth.uid
+            && request.resource.data.body is string;
+          allow update: if false;
+          allow delete: if canTab(orgId, 'leads');
+        }
+
+        match /activities/{activityId} {
+          allow read: if canTab(orgId, 'leads');
+          allow create: if canTab(orgId, 'leads') && request.resource.data.actorId == request.auth.uid;
+          allow update: if false;
+          allow delete: if canTab(orgId, 'leads');
+        }
+      }
+
+      match /conversations/{conversationId} {
+        allow read: if canTab(orgId, 'leads');
+        allow write: if false;
+        match /messages/{messageId} {
+          allow read: if canTab(orgId, 'leads');
+          allow create: if canTab(orgId, 'leads')
+            && request.resource.data.role == 'manager'
+            && request.resource.data.authorId == request.auth.uid
+            && request.resource.data.conversationId == conversationId
+            && request.resource.data.text is string
+            && request.resource.data.text.size() > 0
+            && request.resource.data.text.size() <= 4000
+            && request.resource.data.deliveryStatus == 'pending';
+          allow update: if canTab(orgId, 'leads')
+            && resource.data.role == 'manager'
+            && resource.data.authorId == request.auth.uid
+            && request.resource.data.role == 'manager'
+            && request.resource.data.authorId == resource.data.authorId
+            && request.resource.data.text == resource.data.text
+            && request.resource.data.deliveryStatus == 'pending'
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['deliveryStatus']);
+          allow delete: if false;
+        }
+      }
+
+      match /outboundMessages/{messageId} {
+        allow read: if canTab(orgId, 'leads');
+        allow create: if canTab(orgId, 'leads')
+          && request.resource.data.authorId == request.auth.uid
+          && request.resource.data.status == 'pending'
+          && request.resource.data.channel in ['telegram', 'whatsapp']
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 4000
+          && request.resource.data.leadId is string
+          && request.resource.data.conversationId is string
+          && request.resource.data.chatId is string;
+        allow update: if canTab(orgId, 'leads')
+          && resource.data.authorId == request.auth.uid
+          && resource.data.status == 'failed'
+          && request.resource.data.status == 'pending'
+          && request.resource.data.authorId == resource.data.authorId
+          && request.resource.data.text == resource.data.text
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'error', 'updatedAt']);
+        allow delete: if false;
+      }
+
+      match /consultations/{consultationId} {
+        allow read: if canTab(orgId, 'assistants');
+        allow write: if false;
+      }
+
+      match /assistants/{assistantId} {
+        allow read: if canTab(orgId, 'assistants');
+        allow create, delete: if false;
+        allow update: if isOwner(orgId)
+          && request.resource.data.connectionStatus == resource.data.connectionStatus;
+      }
+
+      match /knowledgeBase/{entryId} {
+        allow read: if canTab(orgId, 'knowledge');
+        allow create, update, delete: if isOwner(orgId);
+      }
+
+      match /qualificationFields/{fieldId} {
+        allow read: if canTab(orgId, 'leads') || canTab(orgId, 'assistants');
+        allow create, update: if isOwner(orgId);
+        allow delete: if isOwner(orgId);
+      }
+
+      match /notifications/{notificationId} {
+        allow read: if isMember(orgId);
+        allow create: if false;
+        allow delete: if isMember(orgId);
+        allow update: if isMember(orgId)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read']);
+      }
+
+      match /settings/{settingId} {
+        allow read: if settingId == 'assistantDefaults' ? canTab(orgId, 'assistants') : isMember(orgId);
+        allow write: if isOwner(orgId);
+      }
+
+      match /assistantPresets/{presetId} {
+        allow read: if canTab(orgId, 'assistants');
+        allow create, update, delete: if isOwner(orgId);
+      }
+    }
+  }
+}

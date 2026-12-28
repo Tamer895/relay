@@ -1,0 +1,28 @@
+name = "instagram-gemini-bot"
+main = "src/worker.ts"
+compatibility_date = "2024-11-01"
+workers_dev = true
+
+[vars]
+BUSINESS_NAME = "Bright Path English"
+GEMINI_MODEL = "gemini-3.5-flash-lite"
+GRAPH_API_HOST = "graph.facebook.com"
+GRAPH_API_VERSION = "v21.0"
+BOT_ENABLED = "true"
+FIREBASE_PROJECT_ID = "panel-6e766"
+FIREBASE_ORG_ID = "org-northline"
+
+[[kv_namespaces]]
+binding = "SESSIONS"
+id = "03858d89bc5b475a8c95cdb38105cfa9"
+preview_id = "4c64f132d31e4bda9564d1180552163f"
+
+# Secrets (Unified Login):
+# INSTAGRAM_ACCESS_TOKEN = Business Integration System User Access Token
+# INSTAGRAM_ACCOUNT_ID   = IG ID from /me/assigned_instagram_accounts
+# Permissions: instagram_basic, instagram_manage_messages
+# npx wrangler secret put INSTAGRAM_ACCESS_TOKEN
+# npx wrangler secret put INSTAGRAM_ACCOUNT_ID
+# npx wrangler secret put WEBHOOK_VERIFY_TOKEN
+# npx wrangler secret put GEMINI_API_KEY
+# npx wrangler secret put META_APP_SECRET

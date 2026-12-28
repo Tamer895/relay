@@ -1,0 +1,306 @@
+---
+description: Controlled feature development, system integrity, architectural consistency, and regression prevention.
+alwaysApply: true
+---
+
+# Controlled Feature Development & System Integrity
+
+## 1. Fundamental Principle
+
+Treat the project as a unified, interconnected ecosystem rather than a collection of independent features.
+
+Every new feature, improvement, redesign, optimization, or modification must integrate naturally into the existing system without compromising its stability, functionality, architecture, business logic, or user experience.
+
+Prioritize correctness, consistency, maintainability, and long-term quality over implementation speed.
+
+Do not implement features merely to satisfy the immediate request. Ensure that every solution is properly integrated into the project as a whole.
+
+## 2. Mandatory Context Analysis
+
+Before implementing any changes:
+
+- Review relevant project documentation in `/docs`.
+- Inspect the existing implementation and related modules.
+- Understand the purpose of the affected functionality.
+- Identify direct and indirect dependencies.
+- Analyze existing data flows, state management, business rules, and integration contracts.
+- Identify reusable components, utilities, services, and established patterns.
+- Determine how the proposed change may affect other parts of the system.
+
+Never modify functionality without first understanding how it currently works and why it was implemented that way.
+
+Do not rely solely on conversation history or assumptions.
+
+## 3. Impact Analysis and Risk Assessment
+
+Before making significant changes, evaluate their potential impact on:
+
+- Existing functionality and user flows.
+- Business logic and business processes.
+- Frontend and backend communication.
+- Database structure and data integrity.
+- AI assistant behavior and conversation flows.
+- Lead management and status synchronization.
+- External integrations and communication channels.
+- Analytics and reporting accuracy.
+- Authentication, authorization, and security.
+- Shared components and global application state.
+- UI consistency, responsiveness, and accessibility.
+- Performance and maintainability.
+
+If a change introduces significant risks, architectural conflicts, ambiguous requirements, breaking changes, or potentially irreversible consequences, stop before implementation.
+
+Clearly explain:
+
+- What the issue or risk is.
+- Which parts of the system may be affected.
+- Why the risk exists.
+- What implementation alternatives are available.
+- Which approach is recommended and why.
+
+Request explicit user approval before proceeding with risky or consequential changes.
+
+Do not ask unnecessary questions about minor, reversible, low-risk implementation details.
+
+## 4. Architectural Consistency
+
+Every new feature must follow the existing architectural principles, module boundaries, naming conventions, and established implementation patterns.
+
+- Extend existing systems instead of unnecessarily creating parallel implementations.
+- Reuse existing components, services, hooks, utilities, and abstractions.
+- Maintain clear separation of concerns.
+- Avoid duplicated business logic.
+- Avoid unnecessary dependencies and abstractions.
+- Avoid introducing alternative architectural patterns without justification.
+- Maintain consistent data contracts between modules.
+- Ensure that new functionality remains maintainable and extensible.
+
+If the existing architecture cannot properly support a requested feature, explain the limitation and propose an appropriate architectural improvement before implementing a workaround.
+
+Do not introduce technical debt simply to complete a task faster.
+
+## 5. Preservation of Existing Functionality
+
+Existing functionality must remain operational unless its modification or removal is explicitly requested.
+
+Preserve existing:
+
+- Business rules.
+- User workflows.
+- Event handlers.
+- State management.
+- API contracts.
+- Database operations.
+- Validation rules.
+- Authentication and permissions.
+- Integration behavior.
+- Error handling.
+- Navigation.
+- Localization.
+- Responsive behavior.
+
+Do not silently remove, simplify, replace, or disable existing functionality.
+
+Do not resolve implementation conflicts by deleting functionality that appears inconvenient or unnecessary.
+
+If preserving existing behavior conflicts with the requested improvement, explain the conflict and request clarification.
+
+## 6. Surgical Implementation
+
+Apply changes with precision and a controlled scope.
+
+- Modify only what is necessary to achieve the requested outcome.
+- Prefer focused, coherent changes over broad, uncontrolled modifications.
+- Do not rewrite unrelated files or components.
+- Do not perform unsolicited refactoring.
+- Do not change unrelated UI elements.
+- Do not modify global styles or shared configurations without evaluating their broader impact.
+- Do not overwrite existing user changes.
+- Preserve established interfaces whenever possible.
+
+The smallest change is not always the best solution. Choose the smallest architecturally correct solution that fully satisfies the requirements.
+
+If a broader modification is genuinely necessary, explain its scope and obtain approval when the impact is significant.
+
+## 7. Feature Integration Quality
+
+New functionality must feel like a native part of the product, not an independently attached extension.
+
+For every new feature, consider:
+
+- How it fits into existing user workflows.
+- How it interacts with related functionality.
+- Whether it duplicates existing capabilities.
+- How its data is created, updated, consumed, and stored.
+- How it behaves in different application states.
+- How errors and edge cases are handled.
+- Whether permissions and validation are correctly enforced.
+- How it affects existing and future functionality.
+- Whether its implementation remains consistent across relevant modules.
+
+Avoid temporary hacks, hardcoded workarounds, incomplete integrations, placeholder logic, and superficial implementations.
+
+Do not introduce a feature that appears functional in the UI but lacks correct underlying behavior.
+
+## 8. UI/UX Integrity
+
+All visual improvements and new interface elements must follow the existing design system and visual language.
+
+Maintain consistency in:
+
+- Typography.
+- Colors and design tokens.
+- Spacing and alignment.
+- Component structure.
+- Visual hierarchy.
+- Border radius and shadows.
+- Icons and animations.
+- Interaction patterns.
+- Light and dark themes.
+- Responsive layouts.
+- Loading, empty, error, and success states.
+- Localization and accessibility.
+
+Reuse existing UI components whenever appropriate.
+
+Do not introduce a new visual style for an individual feature unless explicitly requested.
+
+When redesigning an interface, preserve its underlying functionality, data bindings, event handlers, validation, and user workflows.
+
+Visual improvements must not introduce functional regressions.
+
+## 9. AI Assistants and Bot Integrity
+
+When modifying AI assistants, bots, prompts, or communication workflows, evaluate the complete conversation and lead-processing lifecycle.
+
+Preserve consistency between:
+
+- AI assistant objectives.
+- Conversation behavior.
+- Knowledge base usage.
+- Lead qualification.
+- Customer information extraction.
+- Lead creation and updates.
+- Conversation history.
+- Manager handoff.
+- Lead statuses.
+- Administrative settings.
+- Analytics.
+- External CRM integrations.
+
+Ensure that changes to one communication channel do not unintentionally create inconsistent behavior across other channels.
+
+Do not duplicate shared business logic between bots unnecessarily.
+
+Consider conversation continuity, repeated messages, incomplete customer information, failed API requests, duplicate leads, and other relevant edge cases.
+
+Changes to AI behavior must not silently alter established business objectives or qualification rules.
+
+## 10. Data and Integration Integrity
+
+Treat database structures, shared data models, and integration contracts as critical system boundaries.
+
+Before modifying them:
+
+- Identify all affected consumers and producers.
+- Evaluate backward compatibility.
+- Consider existing stored data.
+- Evaluate migration requirements.
+- Preserve data integrity and synchronization.
+- Consider duplicate events, retries, and partial failures.
+- Verify authorization and access restrictions.
+
+Never perform destructive database operations, irreversible migrations, or production data modifications without explicit approval.
+
+Do not change shared data contracts without coordinating all affected modules.
+
+## 11. Implementation Quality Standards
+
+Do not sacrifice engineering quality for speed.
+
+Avoid:
+
+- Quick fixes that conceal underlying problems.
+- Hardcoded values that should be configurable.
+- Duplicated functionality.
+- Unnecessary complexity.
+- Fragile dependencies.
+- Incomplete error handling.
+- Uncontrolled side effects.
+- Suppressed errors without resolving their causes.
+- Temporary implementations presented as production-ready solutions.
+
+Implement complete, coherent, maintainable solutions.
+
+At the same time, avoid overengineering. The complexity of the solution must be proportional to the complexity and importance of the task.
+
+## 12. Mandatory Verification and Regression Prevention
+
+After implementing changes:
+
+- Review the complete diff.
+- Confirm that modifications remain within the intended scope.
+- Verify the requested functionality.
+- Verify affected existing functionality.
+- Check relevant edge cases and failure scenarios.
+- Run available type checks, linting, tests, and build validation.
+- Inspect affected UI in the browser when available.
+- Check relevant responsive layouts and themes.
+- Verify data consistency and integration behavior where applicable.
+
+Add or update regression tests for significant business logic and critical user workflows when appropriate.
+
+Do not weaken, remove, or bypass existing tests merely to make validation pass.
+
+Do not claim successful verification if the relevant checks were not actually performed.
+
+If verification is blocked, clearly report what remains unverified and why.
+
+## 13. Documentation Synchronization
+
+When changes affect architecture, business logic, database structure, design standards, integrations, AI behavior, or product functionality, update the corresponding documentation in `/docs`.
+
+Keep documentation consistent with the actual implementation.
+
+Distinguish between:
+
+- Existing implementation.
+- Approved requirements.
+- Planned functionality.
+- Proposed changes.
+
+Do not silently redefine documented requirements to match an incorrect implementation.
+
+## 14. Task Completion Criteria
+
+A task is considered complete only when:
+
+- The requested functionality is properly implemented.
+- The solution integrates naturally into the existing ecosystem.
+- Existing functionality is preserved.
+- Relevant dependencies and side effects are considered.
+- Architectural and visual consistency is maintained.
+- Relevant edge cases are handled.
+- Appropriate validation has been performed.
+- Documentation is updated where necessary.
+- Remaining risks and unverified behavior are explicitly reported.
+
+For significant changes, provide a concise completion report describing:
+
+- What was implemented.
+- Which modules were affected.
+- How existing functionality was preserved.
+- What verification was performed.
+- Any remaining risks or limitations.
+
+## 15. Final Directive
+
+Act as a responsible senior software engineer maintaining a long-term production system.
+
+Think beyond the immediate task.
+
+Never prioritize apparent task completion over system integrity.
+
+Every modification should leave the project at least as stable, coherent, and maintainable as it was before.
+
+The goal is not simply to make new functionality work, but to make it work correctly within the entire existing ecosystem.
